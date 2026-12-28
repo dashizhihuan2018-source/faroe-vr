@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092a24">
+<link rel="canonical" href="https://dashizhihuan2018-source.github.io/faroe-vr/">
+<meta property="og:title" content="法罗群岛数字孪生 · Nankong">
+<meta property="og:description" content="眺望五峰岛落日，环视古道与黑沙湾，在四处 12K 全景中探索法罗群岛。">
+<meta property="og:url" content="https://dashizhihuan2018-source.github.io/faroe-vr/">
+<meta property="og:image" content="https://dashizhihuan2018-source.github.io/faroe-vr/media/01.webp">
+<meta property="og:type" content="website">
+<meta name="author" content="Nankong">
+<meta name="description" content="从五峰岛到黑沙湾。观看八组镜头的建模拆解，环视四处 12K 全景，对照实景与模型，阅读建模手记。">
+<title>法罗群岛数字孪生 · Nankong</title>
+<link rel="icon" href="media/arch.svg">
+<link rel="preload" href="media/01.webp" as="image">
+<link rel="stylesheet" href="site.css">
+<script defer src="locations.js"></script>
+<script defer src="sphere.js"></script>
+<script defer src="orbit.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body class="opening">
+<header class="mast">
+ <nav class="wrap" aria-label="主导航">
+  <a class="brand" href="#premiere"><img width="42" height="42" alt="" src="media/arch.svg">法罗群岛数字孪生</a>
+  <button id="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+  <div id="links">
+   <a href="#premiere" aria-current="location">宣传片</a><a href="#vr">全景 VR</a><a href="#compare">前后对比</a><a href="#models">模型</a><a href="#report">建模经验分享</a><a href="#contact-info">联系我</a>
+  </div>
+ </nav>
+</header>
+<main>
+ <section id="premiere" aria-labelledby="headline">
+  <button id="screen" aria-label="观看法罗群岛宣传片" tabindex="-1"></button>
+  <div class="wrap front">
+   <div class="intro">
+    <p class="folio">FAROE ISLANDS　／　DIGITAL TWIN</p>
+    <h1 id="headline">法罗群岛数字孪生</h1>
+    <p class="byline" lang="en">Nankong</p>
+    <p class="route">五峰岛落日<span></span>黑沙湾</p>
+    <div class="actions"><button id="play" class="cta"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 3L21 12 6 21Z"/></svg>播放影片 <small>05:48</small></button><a class="status" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Xz2cztEG4/">B 站高清原片 ↗</a></div>
+   </div>
+   <div class="foot">
+    <a class="down" href="#vr">向下浏览　↓</a>
+    <nav class="quick" aria-label="快速访问">
+     <a href="#vr"><small>01</small>全景 VR</a><a href="#compare"><small>02</small>前后对比</a><a href="#models"><small>03</small>模型</a><a href="#report"><small>04</small>建模经验分享</a><a href="#contact-info"><small>05</small>联系我</a>
+    </nav>
+   </div>
+  </div>
+ </section>
+ <section id="vr" aria-label="全景 VR">
+  <div class="stage" id="pano">
+   <div class="mount"></div>
+   <div class="viewerTitle"><p class="folio">01　/　全景 VR · 360°</p><h2>Tindhólmur</h2><p class="where"></p></div>
+   <div class="looks" role="group" aria-label="全景视角"><button data-lens="match" aria-pressed="true">原镜头</button><button data-lens="wide" aria-pressed="false">广角</button></div>
+   <div class="places" role="group" aria-label="切换全景机位"></div>
+   <div class="ctl"></div>
+   <p class="hint">拖动环视 · 双击隐藏控件</p>
+   <a class="next" href="#compare">前后对比　↓</a>
+  </div>
+ </section>
+ <section id="compare" aria-labelledby="compareTitle" class="dark">
+  <div class="wrap split">
+   <div class="compareBox">
+    <div class="compareArt" data-mode="x">
+     <img loading="lazy" data-file="media/09.png" alt="加萨达卢尔村与瀑布模型 R12">
+     <img loading="lazy" data-file="media/target.jpg" alt="Stefan Wisselink 拍摄的同机位入海瀑布">
+     <span class="left">实景</span><span class="right">模型 · R12</span>
+     <i aria-hidden="true"></i>
+     <input id="cut" type="range" min="0" max="100" value="50" aria-label="实景所占比例">
+    </div>
+    <div class="compareTools">
+     <button data-mode="x" aria-pressed="true">左右</button><button data-mode="y">上下</button><button data-mode="pair">并排</button><button data-mode="real">实景</button><button data-mode="model">模型</button>
+     <button id="enlarge">放大对比　⤢</button>
+    </div>
+   </div>
+   <div class="copy">
+    <p class="folio">02　/　BEFORE &amp; AFTER</p>
+    <h2 id="compareTitle">前后对比</h2>
+    <h3>入海瀑布　·　Múlafossur</h3>
+    <p>拖动分界线，沿山脊看到村屋，再从崖顶追到瀑布落点。实景和模型使用同一取景范围，左侧海蚀洞、草台和村屋仍有差别。</p>
+    <p class="credit">Gásadalur · 瀑布与村庄重建 R12<br>实景摄影 <a href="https://commons.wikimedia.org/wiki/File:G%C3%A1sadalur_%2820691451558%29.jpg" target="_blank" rel="noopener">Stefan Wisselink ↗</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a> · 已裁切</p>
+   </div>
+  </div>
+ </section>
+ <section id="models" aria-labelledby="modelsTitle">
+  <div class="wrap">
+   <p class="folio">03　/　3D MODELS</p>
+   <div class="heading"><h2 id="modelsTitle">模型</h2><p>实渲模型 · 360° 环绕</p></div>
+   <div id="cards"></div>
+   <p class="desc">选择一处，拖动旋转，滚轮或双指放大。切换俯视和等高线，细看山脊、村屋与岸线。</p>
+  </div>
+ </section>
+ <section id="report" aria-labelledby="reportTitle">
+  <div class="wrap split">
+   <div class="copy">
+    <p class="folio">04　/　MODELING NOTES</p>
+    <h2 id="reportTitle">建模经验分享</h2>
+    <p id="notes">同样是峡湾，为什么有的入口宽，深处却更窄？沿四条剖线量一量，再到瀑布和球场，对照实景检查相机位置。最后，跟着镜头横移，看黑沙湾的村屋和远山怎样错开。</p>
+    <p class="facts" id="bookInfo">标准蓝画册　·　B5　·　18 页　·　3.9 MB</p>
+    <a class="cta" id="read" target="_blank" rel="noopener" href="guide/faroe-modeling.pdf">打开 PDF　↗</a>
+   </div>
+   <a class="book" target="_blank" rel="noopener" href="guide/faroe-modeling.pdf" aria-label="打开法罗群岛建模经验分享 PDF"><img id="cover" src="guide/faroe-modeling-cover.jpg" loading="lazy" alt="法罗群岛建模经验分享封面"></a>
+  </div>
+ </section>
+</main>
+<footer id="contact-info" aria-labelledby="contactTitle">
+ <div class="wrap">
+  <div class="contactRow">
+   <div class="copy">
+    <p class="folio">05　/　CONTACT</p><h2 id="contactTitle">联系我</h2>
+    <p>地形建模、数字孪生与项目合作</p>
+    <a class="mail" href="mailto:archseuyang@163.com">archseuyang@163.com <span>↗</span></a>
+   </div>
+   <figure class="qr"><button data-contact aria-haspopup="dialog" aria-label="放大微信二维码"><img alt="Nankong 微信二维码" src="media/wechat.png" loading="lazy" width="888" height="1131"></button><figcaption>微信联系 Nankong　<span>点击放大 ↗</span></figcaption></figure>
+  </div>
+  <div id="rights">
+   <a href="#premiere">回到首页 ↑</a>
+   <p>Copyright © 2026 Nankong. 保留所有权利</p>
+   <details><summary>版权声明与素材来源</summary>
+    <p>影片由<a href="https://www.bilibili.com/video/BV1Xz2cztEG4/" target="_blank" rel="noopener">天问研究所</a>在哔哩哔哩发布，引用的实拍来自 <a href="https://www.bilibili.com/video/BV1NY411f7rf/" target="_blank" rel="noopener">Linksphotograph</a>。点击播放后加载第三方播放器，清晰度由平台、网络和设备决定。影片含 AI 合成内容。</p>
+    <p>全景由三维模型直接渲染，原图为 12,288 × 6,144 像素。四个定点分别位于五峰岛附近、海湾细瀑、古道和黑沙湾。沿用三维重建机位与光色，黑沙湾使用 R14。画册与影片保留各自制作时的版本。植物依据地形及地表推定，局部建筑、海蚀洞和天气含估绘。仅供地貌研究与展示，禁止用于航海、飞行和工程放样。</p>
+    <p>模型查看器每处提供 36 个环绕角度和一个正北向上的俯视角，均为同一模型的正交实渲。展示台边界与底座为剖切示意，等高距按模型尺度选择。原创程序、文字和三维画面版权归南空所有。第三方资料各依其许可。<a href="#contact">联系南空 ↗</a></p>
+    <p>Gásadalur 实景摄影 © <a href="https://commons.wikimedia.org/wiki/File:G%C3%A1sadalur_%2820691451558%29.jpg">Stefan Wisselink</a>，依 <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> 使用，已裁切。实景与 R12 样帧采用相同构图，局部仍有偏差。</p>
+    <p lang="en">Data from the Faroese Environment Agency, Umhvørvisstovan: Topo20, Oyggjar, Staðarnøvn, Lendiskort, Myndakort, 2 m contours 2009, FODM50_2026, webservices and downloads 2026-12-27. MOD DNK 2016 where applicable. <a href="https://www.foroyakort.fo/um-foeroyakort/terms-and-conditions-in-english">Terms</a>. No endorsement implied.</p>
+    <p lang="en">Porter, Claire, et al., 2023. <a href="https://doi.org/10.7910/DVN/3VDC4W">ArcticDEM – Mosaics, Version 4.1</a>, Harvard Dataverse V1, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. DEMs provided by the Polar Geospatial Center under NSF-OPP awards 1043681, 1559691, 1542736, 1810976, and 2129685. NGA EGM2008. © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). <a href="https://polyhaven.com/">Poly Haven</a> (CC0).</p>
+   </details>
+  </div>
+ </div>
+</footer>
+<dialog id="theater" aria-label="宣传片">
+ <div class="cinema">
+  <div class="movieBar"><span>法罗群岛　/　八组镜头拆解</span><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Xz2cztEG4/">到 B 站选清晰度 ↗</a><button class="close" aria-label="关闭影片">×</button></div>
+  <div class="filmBox" id="film" aria-label="法罗群岛 · 天问研究所"></div>
+  <div class="movieSource">实拍引用 <a href="https://www.bilibili.com/video/BV1NY411f7rf/" target="_blank" rel="noopener">Linksphotograph ↗</a>　·　三维重建与讲解　天问研究所</div>
+  <p hidden role="status">外部播放器暂不可用。<button id="retryFilm">重试</button>　<a href="https://www.bilibili.com/video/BV1Xz2cztEG4/" target="_blank" rel="noopener">直接观看 ↗</a></p>
+ </div>
+</dialog>
+<dialog id="fullCompare" aria-label="放大前后对比"><button class="close" aria-label="退出放大">×</button></dialog>
+<dialog id="viewer" aria-label="交互模型">
+ <div class="stage" id="orbit">
+  <div class="mount"></div>
+  <div class="viewerTitle"><p class="folio">03　/　3D MODEL</p><h2></h2><p class="where"></p></div>
+  <button class="close" aria-label="关闭模型">×</button>
+  <div class="looks"><button data-top aria-pressed="false">俯视</button><button data-wire aria-pressed="false">等高线</button></div>
+  <div class="places" role="group" aria-label="切换模型"></div>
+  <div class="ctl"></div>
+  <p class="hint">横拖旋转 · 双击复位</p><output class="azimuth" aria-label="观察方位与比例" aria-live="off"></output>
+ </div>
+</dialog>
+<dialog id="wechat" aria-labelledby="qrTitle">
+ <button class="close" aria-label="关闭微信二维码">×</button>
+ <p class="folio">LET'S WORK TOGETHER</p><h2 id="qrTitle">微信扫码，添加 Nankong</h2>
+ <p>地形建模、数字孪生与项目合作，欢迎联系。</p>
+ <img width="320" height="407" alt="Nankong 微信二维码">
+ <p>电脑端微信扫一扫　·　手机端长按保存后，在微信中识别</p>
+ <a href="mailto:archseuyang@163.com">发送邮件　archseuyang@163.com ↗</a>
+</dialog>
+</body>
+</html>
