@@ -33,29 +33,110 @@ addEventListener('wheel',e=>{
 },{passive:false});
 function closeDialog(d){if(document.fullscreenElement&&d.contains(document.fullscreenElement))document.exitFullscreen().catch(()=>{});
  d.close()}
-let slowPlayer=0;
-function play(){
- if(!theater.open)theater.showModal();
- const err=$('p',theater);err.hidden=true;
- clearTimeout(slowPlayer);film.replaceChildren();
- if(!navigator.onLine){err.hidden=false;return}
- const frame=document.createElement('iframe');
- frame.title='天问研究所 · 法罗群岛宣传片';
- frame.setAttribute('allow','autoplay; fullscreen; picture-in-picture');
- frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.src='https://player.bilibili.com/player.html?bvid=BV1Xz2cztEG4&page=1&high_quality=1&danmaku=0&autoplay=1';
- slowPlayer=setTimeout(()=>{if(frame.isConnected)err.hidden=false},13000);
- frame.onload=()=>{clearTimeout(slowPlayer);if(frame.isConnected)err.hidden=true};
- frame.onerror=()=>{clearTimeout(slowPlayer);err.hidden=false};
- film.append(frame);
+// Attach the final MP4 in the click handler, so mobile browsers retain the user gesture.
+const playFilm=$('#play'),retryFilm=$('#retryFilm'),notice=$('#filmNotice'),hint=$('#filmHint'),parts=$('#parts');
+let movie=null,returnTo=null,resume=0,delay,requestId=0;
+function message(note='',retry=false){
+ clearTimeout(delay);
+ notice.hidden=!note;hint.textContent=note;retryFilm.hidden=!retry;
+ notice.classList.toggle('canRetry',retry);
 }
-$('#play').onclick=$('#screen').onclick=$('#retryFilm').onclick=play;
-function stopFilm(){clearTimeout(slowPlayer);film.replaceChildren()}
-theater.onclose=stopFilm;
-$('button.close',theater).onclick=()=>{stopFilm();closeDialog(theater)};
-theater.oncancel=stopFilm;
+function waiting(v){
+ if(v!==movie||v.ended||v.error||!notice.hidden)return;
+ clearTimeout(delay);
+ delay=setTimeout(()=>{
+  if(v!==movie||v.paused||v.ended||v.readyState>=3)return;
+  message(v.seeking?'正在定位镜头…':'正在缓冲 4K 影片…');
+  delay=setTimeout(()=>{
+   if(v===movie&&!v.ended&&v.readyState<3&&!v.paused)message('载入较慢，可继续等待或重试。',true);
+  },18000);
+ },700);
+}
+function dispose(){
+ ++requestId;message();
+ if(!movie)return;
+ const old=movie;movie=null;
+ old.pause();old.replaceChildren();old.removeAttribute('src');old.load();old.remove();
+}
+function updatePart(t){
+ let selected=0;
+ for(const option of parts.options)if(t>=Number(option.value)-.05)selected=option.index;
+ if(selected!==parts.selectedIndex)parts.selectedIndex=selected;
+}
+function failure(v){
+ if(v!==movie)return;
+ if(Number.isFinite(v.currentTime)&&v.currentTime>0)resume=v.currentTime;
+ message(navigator.onLine||location.protocol==='file:'?'视频未能载入，请检查网络或浏览器的 4K 播放支持。':'网络已断开，重新连接后可继续播放。',true);
+}
+function startVideo(v){
+ const id=++requestId;
+ const play=v.play();
+ if(play)play.catch(err=>{
+  if(v!==movie||requestId!==id||err.name==='AbortError')return;
+  if(err.name==='NotAllowedError'){message();v.focus({preventScroll:true});return}
+  failure(v);
+ });
+}
+function openFilm(e){
+ if(!theater.open){
+  returnTo=e?.currentTarget===playFilm?playFilm:$('#screen');
+  resume=0;updatePart(0);theater.showModal();
+ }
+ dispose();
+ if(!navigator.onLine&&location.protocol!=='file:'){
+  message('网络已断开，重新连接后可继续播放。',true);return;
+ }
+ const v=document.createElement('video');movie=v;
+ v.controls=true;v.playsInline=true;v.preload='auto';
+ v.setAttribute('aria-label','法罗群岛数字孪生 · 4K 宣传片');
+ v.setAttribute('controlslist','nodownload');
+ v.poster='media/01.webp';
+ v.addEventListener('loadedmetadata',()=>{
+  if(movie!==v)return;
+  if(resume>0&&resume<v.duration-.1)v.currentTime=resume;
+ });
+ v.addEventListener('timeupdate',()=>{
+  if(v!==movie||v.seeking||v.readyState<1)return;
+  resume=v.currentTime;updatePart(resume);
+ });
+ for(const key of ['playing','canplay','seeked','ended'])v.addEventListener(key,()=>{if(v===movie&&!v.error)message()});
+ for(const key of ['waiting','seeking','stalled','loadstart'])v.addEventListener(key,()=>waiting(v));
+ v.addEventListener('pause',()=>{if(v===movie&&!v.error&&!v.dataset.failed&&!v.seeking&&!v.ended)message()});
+ v.addEventListener('error',()=>failure(v));
+ // Keep the container type explicit when a redirect returns a generic binary response.
+ const source=document.createElement('source');
+ source.type='video/mp4';source.src=film.dataset.src;
+ source.addEventListener('error',()=>{
+  if(v!==movie)return;
+  v.dataset.failed='true';failure(v);
+ });
+ v.append(source);
+ film.prepend(v);
+ startVideo(v);v.focus({preventScroll:true});waiting(v);
+}
+parts.onchange=()=>{
+ const at=Number(parts.value);resume=at;
+ if(!movie||movie.error||movie.dataset.failed){openFilm();return}
+ if(movie.readyState>=1)movie.currentTime=at;
+ startVideo(movie);
+};
+playFilm.onclick=$('#screen').onclick=retryFilm.onclick=openFilm;
+function exitFilm(){
+ dispose();if(theater.open)closeDialog(theater);
+}
+theater.oncancel=()=>dispose();
+theater.onclose=()=>{
+ if(theater.open)return;
+ dispose();resume=0;updatePart(0);
+ (returnTo===$('#screen')?playFilm:returnTo)?.focus({preventScroll:true});returnTo=null;
+};
+$('button.close',theater).onclick=exitFilm;
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&movie&&document.pictureInPictureElement!==movie)movie.pause();
+});
+window.addEventListener('pagehide',()=>{if(theater.open)exitFilm()});
+window.addEventListener('offline',()=>{if(theater.open&&movie&&movie.readyState<3&&location.protocol!=='file:')failure(movie)});
 document.addEventListener('fullscreenchange',()=>{updateFull();if(!document.fullscreenElement)vr.classList.remove('clean')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&theater.open){stopFilm();theater.close()}});
 
 // The divider acts only on visibility. Both layers keep the same layout throughout the drag.
 const art=$('.compareArt'),cut=$('#cut'),box=$('.compareBox'),modes=$$('.compareTools button[data-mode]');

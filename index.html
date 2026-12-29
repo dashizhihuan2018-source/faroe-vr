@@ -15,11 +15,11 @@
 <title>法罗群岛数字孪生 · Nankong</title>
 <link rel="icon" href="media/arch.svg">
 <link rel="preload" href="media/01.webp" as="image">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=6372b719c3">
 <script defer src="locations.js"></script>
 <script defer src="sphere.js"></script>
 <script defer src="orbit.js"></script>
-<script defer src="site.js"></script>
+<script defer src="site.js?v=72552a1ec9"></script>
 </head>
 <body class="opening">
 <header class="mast">
@@ -33,14 +33,14 @@
 </header>
 <main>
  <section id="premiere" aria-labelledby="headline">
-  <button id="screen" aria-label="观看法罗群岛宣传片" tabindex="-1"></button>
+  <button id="screen" aria-label="观看法罗群岛 4K 宣传片" tabindex="-1"></button>
   <div class="wrap front">
    <div class="intro">
     <p class="folio">FAROE ISLANDS　／　DIGITAL TWIN</p>
     <h1 id="headline">法罗群岛数字孪生</h1>
     <p class="byline" lang="en">Nankong</p>
     <p class="route">五峰岛落日<span></span>黑沙湾</p>
-    <div class="actions"><button id="play" class="cta"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 3L21 12 6 21Z"/></svg>播放影片 <small>05:48</small></button><a class="status" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Xz2cztEG4/">B 站高清原片 ↗</a></div>
+    <div class="actions"><button id="play" class="cta" aria-haspopup="dialog" aria-controls="theater"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6 3L21 12 6 21Z"/></svg>播放 4K 影片 <small>05:47</small></button></div>
    </div>
    <div class="foot">
     <a class="down" href="#vr">向下浏览　↓</a>
@@ -120,7 +120,7 @@
    <a href="#premiere">回到首页 ↑</a>
    <p>Copyright © 2026 Nankong. 保留所有权利</p>
    <details><summary>版权声明与素材来源</summary>
-    <p>影片由<a href="https://www.bilibili.com/video/BV1Xz2cztEG4/" target="_blank" rel="noopener">天问研究所</a>在哔哩哔哩发布，引用的实拍来自 <a href="https://www.bilibili.com/video/BV1NY411f7rf/" target="_blank" rel="noopener">Linksphotograph</a>。点击播放后加载第三方播放器，清晰度由平台、网络和设备决定。影片含 AI 合成内容。</p>
+    <p>影片由天问研究所制作，成片规格为 3840 × 2160、30 帧／秒。实拍片段引用自 Linksphotograph 的作品（BV1NY411f7rf），实拍与过程素材保留各自的源精度。影片含 AI 合成内容，引用素材版权归原作者所有。</p>
     <p>全景由三维模型直接渲染，原图为 12,288 × 6,144 像素。四个定点分别位于五峰岛附近、海湾细瀑、古道和黑沙湾。沿用三维重建机位与光色，黑沙湾使用 R14。画册与影片保留各自制作时的版本。植物依据地形及地表推定，局部建筑、海蚀洞和天气含估绘。仅供地貌研究与展示，禁止用于航海、飞行和工程放样。</p>
     <p>模型查看器每处提供 36 个环绕角度和一个正北向上的俯视角，均为同一模型的正交实渲。展示台边界与底座为剖切示意，等高距按模型尺度选择。原创程序、文字和三维画面版权归南空所有。第三方资料各依其许可。<a href="#contact">联系南空 ↗</a></p>
     <p>Gásadalur 实景摄影 © <a href="https://commons.wikimedia.org/wiki/File:G%C3%A1sadalur_%2820691451558%29.jpg">Stefan Wisselink</a>，依 <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> 使用，已裁切。实景与 R12 样帧采用相同构图，局部仍有偏差。</p>
@@ -130,12 +130,26 @@
   </div>
  </div>
 </footer>
-<dialog id="theater" aria-label="宣传片">
+<dialog id="theater" aria-label="法罗群岛 4K 宣传片">
  <div class="cinema">
-  <div class="movieBar"><span>法罗群岛　/　八组镜头拆解</span><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1Xz2cztEG4/">到 B 站选清晰度 ↗</a><button class="close" aria-label="关闭影片">×</button></div>
-  <div class="filmBox" id="film" aria-label="法罗群岛 · 天问研究所"></div>
-  <div class="movieSource">实拍引用 <a href="https://www.bilibili.com/video/BV1NY411f7rf/" target="_blank" rel="noopener">Linksphotograph ↗</a>　·　三维重建与讲解　天问研究所</div>
-  <p hidden role="status">外部播放器暂不可用。<button id="retryFilm">重试</button>　<a href="https://www.bilibili.com/video/BV1Xz2cztEG4/" target="_blank" rel="noopener">直接观看 ↗</a></p>
+  <div class="movieBar">
+   <div class="movieTitle">法罗群岛<span>　/　八组镜头拆解</span></div>
+   <label class="jump"><span>章节</span><select id="parts" aria-label="跳转到影片章节">
+    <option value="0">00:00　序幕</option>
+    <option value="33">00:33　八组实拍与模型</option>
+    <option value="55">00:55　同一座岛，两种机位</option>
+    <option value="121">02:01　球场与黑沙湾</option>
+    <option value="188">03:08　岩层和瀑布</option>
+    <option value="219">03:39　光流与相机轨迹</option>
+    <option value="272">04:32　跟踪误差</option>
+    <option value="310">05:10　回到古道</option>
+   </select></label>
+   <button class="close" aria-label="关闭影片">×</button>
+  </div>
+  <div id="film" data-src="https://github.com/dashizhihuan2018-source/faroe-vr/releases/download/film-4k-09830cdf/faroe-4k.mp4">
+   <div hidden id="filmNotice" role="status" aria-live="polite"><span id="filmHint"></span><button type="button" id="retryFilm" hidden>重试</button></div>
+  </div>
+  <div class="movieSource"><span>实拍引用　Linksphotograph</span><i></i><span>三维重建与讲解　天问研究所</span></div>
  </div>
 </dialog>
 <dialog id="fullCompare" aria-label="放大前后对比"><button class="close" aria-label="退出放大">×</button></dialog>
